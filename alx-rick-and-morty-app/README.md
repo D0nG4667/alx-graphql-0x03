@@ -92,7 +92,8 @@ This project is part of the GraphQuest learning journey. It sets up a Next.js ap
 
    Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Notes
+---
 
-- This task is mandatory and part of the GraphQuest learning journey.
-- Future tasks will build on this setup to query and display characters and episodes.
+### **Error Boundaries in Next.js with TypeScript**
+
+This project introduces a robust **Error Boundary** implementation inside a Next.js application. It ensures your UI remains stable even when unexpected runtime errors occur in deeply nested components. You’ll build a reusable `ErrorBoundary` class component, integrate it into your app, test it with failing components, and prepare the foundation for production‑grade monitoring with Sentry.
