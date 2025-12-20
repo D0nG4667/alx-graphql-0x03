@@ -1,5 +1,6 @@
 import React from "react";
 import { ReactNode } from "react";
+import * as Sentry from '@sentry/nextjs';
 
 interface State {
     hasError: boolean;
@@ -8,7 +9,6 @@ interface State {
 interface ErrorBoundaryProps {
     children: ReactNode;
 }
-
 
 class ErrorBoundary extends React.Component<ErrorBoundaryProps, State> {
     constructor(props: ErrorBoundaryProps) {
@@ -21,6 +21,7 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, State> {
     }
 
     componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+        Sentry.captureException(error, { extra: {errorInfo} });
         console.log({ error, errorInfo });
     }
 
