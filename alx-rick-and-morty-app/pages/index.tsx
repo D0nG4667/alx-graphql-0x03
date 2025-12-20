@@ -3,7 +3,7 @@ import { GET_EPISODES } from "@/graphql/queries"
 import { EpisodeProps, EpisodesData } from "@/interfaces"
 import EpisodeCard from "@/components/common/EpisodeCard"
 import { useEffect, useState } from "react"
-
+import ErrorProneComponent from "@/components/ErrorProneComponent"
 
 const Home: React.FC = () => {
   const [page, setPage] = useState<number>(1)
@@ -26,12 +26,14 @@ const Home: React.FC = () => {
   const info = data?.episodes.info
 
   return (
+    
     <div className="min-h-screen flex flex-col bg-linear-to-b from-[#A3D5E0] to-[#F4F4F4] text-gray-800">
       {/* Header */}
       <header className="bg-[#4CA1AF] text-white py-6 text-center shadow-md">
         <h1 className="text-4xl font-bold tracking-wide">Rick and Morty Episodes</h1>
         <p className="mt-2 text-lg italic">Explore the multiverse of adventures!</p>
       </header>
+      <ErrorProneComponent />
 
       {/* Main Content */}
       <main className="grow p-6">
